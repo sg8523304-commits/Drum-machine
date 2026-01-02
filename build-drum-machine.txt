@@ -1,0 +1,235 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drum Machine</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial; background: #f2f2f2; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    #drum-machine { background:#333; color:#fff; padding:20px; border-radius:10px; width:350px; text-align:center; }
+    #display { background:#444; padding:15px; border-radius:5px; margin-bottom:20px; min-height:40px; font-weight:bold; }
+    #pad-bank { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .drum-pad { background:#555; border:none; border-radius:5px; padding:20px; font-size:20px; font-weight:bold; color:#fff; cursor:pointer; display:flex; justify-content:center; align-items:center; transition:0.1s; }
+    .drum-pad:hover { background:#ff5722; transform:scale(1.05); }
+    .drum-pad:active { background:#e64a19; transform:scale(0.95); }
+  </style>
+</head>
+<body>
+
+<div id="drum-machine">
+  <p id="display">Play a sound</p>
+
+  <div id="pad-bank">
+    <div class="drum-pad" id="Heater-1">Q
+      <audio class="clip" id="Q" src="https://cdn.freecodecamp.org/curriculum/drum/Heater-1.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Heater-2">W
+      <audio class="clip" id="W" src="https://cdn.freecodecamp.org/curriculum/drum/Heater-2.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Heater-3">E
+      <audio class="clip" id="E" src="https://cdn.freecodecamp.org/curriculum/drum/Heater-3.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Heater-4">A
+      <audio class="clip" id="A" src="https://cdn.freecodecamp.org/curriculum/drum/Heater-4_1.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Clap">S
+      <audio class="clip" id="S" src="https://cdn.freecodecamp.org/curriculum/drum/Heater-6.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Open-HH">D
+      <audio class="clip" id="D" src="https://cdn.freecodecamp.org/curriculum/drum/Dsc_Oh.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Kick-n-Hat">Z
+      <audio class="clip" id="Z" src="https://cdn.freecodecamp.org/curriculum/drum/Kick_n_Hat.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Kick">X
+      <audio class="clip" id="X" src="https://cdn.freecodecamp.org/curriculum/drum/RP4_KICK_1.mp3"></audio>
+    </div>
+    <div class="drum-pad" id="Closed-HH">C
+      <audio class="clip" id="C" src="https://cdn.freecodecamp.org/curriculum/drum/Cev_H2.mp3"></audio>
+    </div>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById("display");
+
+  const drumNames = {
+    Q: "Heater 1",
+    W: "Heater 2",
+    E: "Heater 3",
+    A: "Heater 4",
+    S: "Clap",
+    D: "Open-HH",
+    Z: "Kick-n-Hat",
+    X: "Kick",
+    C: "Closed-HH"
+  };
+
+  // Play a pad
+  function playPad(key) {
+    key = key.toUpperCase();
+    const audio = document.getElementById(key);
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play();
+    display.innerText = drumNames[key];
+  }
+
+  // Click events
+  document.querySelectorAll(".drum-pad").forEach(pad => {
+    pad.addEventListener("click", () => {
+      const key = pad.querySelector("audio").id;
+      playPad(key);
+    });
+  });
+
+  // Keyboard events
+  document.addEventListener("keydown", e => {
+    if (drumNames[e.key.toUpperCase()]) {
+      playPad(e.key);
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+/* Reset box-sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Drum machine container */
+#drum-machine {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Display styling */
+#display {
+  background-color: #444;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+/* Pad bank layout */
+#pad-bank {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Drum pad buttons */
+.drum-pad {
+  background-color: #555;
+  border: none;
+  border-radius: 5px;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Drum pad hover effect */
+.drum-pad:hover {
+  background-color: #ff5722;
+  transform: scale(1.05);
+}
+
+/* Drum pad active effect */
+.drum-pad:active {
+  background-color: #e64a19;
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  #drum-machine {
+    width: 90%;
+  }
+  .drum-pad {
+    padding: 15px;
+    font-size: 18px;
+  }
+}
+
+
+** end of styles.css **
+
+** start of script.js **
+
+const display = document.getElementById("display");
+const drumPads = document.querySelectorAll(".drum-pad");
+
+const drumNames = {
+  Q: "Heater 1",
+  W: "Heater 2",
+  E: "Heater 3",
+  A: "Heater 4",
+  S: "Clap",
+  D: "Open-HH",
+  Z: "Kick-n-Hat",
+  X: "Kick",
+  C: "Closed-HH"
+};
+
+// Play the audio and update display
+function playPad(key) {
+  key = key.toUpperCase();
+  const audio = document.getElementById(key);
+  if (!audio) return;
+  audio.currentTime = 0;
+  audio.play();
+  display.textContent = drumNames[key];
+}
+
+// Click events
+drumPads.forEach(pad => {
+  pad.addEventListener("click", () => {
+    const key = pad.querySelector("audio").id;
+    playPad(key);
+  });
+});
+
+// Keyboard events
+document.addEventListener("keydown", e => {
+  if (drumNames[e.key.toUpperCase()]) {
+    playPad(e.key);
+  }
+});
+
+
+** end of script.js **
+
